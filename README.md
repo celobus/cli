@@ -1,0 +1,94 @@
+# Celobus CLI
+
+`celobus` (also `celo` and `clb`) is the command line of [Celobus](https://celobus.com): sign in, manage your
+workspaces, and build, check, publish and install Celobus plugins. It also sets up the Celobus plugin for Claude
+Code, which builds Celobus plugins for you.
+
+## Install
+
+### Linux and macOS
+
+```sh
+curl -fsSL https://github.com/celobus/cli/releases/latest/download/install.sh | sh
+```
+
+The script picks the build for your system, checks it against the release's `SHA256SUMS` and installs `celobus`,
+`celo` and `clb` into `~/.local/bin` without `sudo`. If that directory is not on your `PATH`, it prints the line to
+add. Options, as environment variables before `sh`:
+
+- `CELOBUS_VERSION=v0.1.0`: a given release instead of the latest;
+- `CELOBUS_INSTALL_DIR=/usr/local/bin`: another directory (run with `sudo sh` if it needs root).
+
+The Linux builds are static: the same file runs on Ubuntu, Debian, Fedora, RHEL, Alpine and in containers.
+
+### Windows
+
+Use WSL (Windows Subsystem for Linux), then the Linux command above inside it:
+
+```powershell
+wsl --install -d Ubuntu
+```
+
+### By hand
+
+Download the archive for your system from the [latest release](https://github.com/celobus/cli/releases/latest),
+check it against `SHA256SUMS`, unpack it and put `celobus` on your `PATH`:
+
+| System | Archive |
+|---|---|
+| Linux, x86-64 (Intel, AMD) | `celobus-<version>-linux-x86_64.tar.gz` |
+| Linux, ARM64 | `celobus-<version>-linux-arm64.tar.gz` |
+| macOS, Apple silicon (M1 and later) | `celobus-<version>-macos-arm64.tar.gz` |
+| macOS, Intel | `celobus-<version>-macos-x86_64.tar.gz` |
+
+```sh
+tar -xzf celobus-<version>-<system>.tar.gz
+install -m 0755 celobus-<version>-<system>/celobus ~/.local/bin/celobus
+```
+
+### Check
+
+```sh
+celobus --version
+```
+
+## Set up
+
+```sh
+celobus login              # opens the browser to sign in; add --device on a machine without one
+celobus ws list            # your workspaces
+celobus ws use <slug>      # the workspace the commands work in
+celobus claude install     # the Celobus plugin for Claude Code (needs the claude command)
+```
+
+Run `celobus claude install` again after you update the CLI: it brings the plugin to the same version.
+
+Celobus on your own servers: add it as a context, with the addresses your administrator gives you, before
+`celobus login`:
+
+```sh
+celobus context add mine --api https://api.example.com --issuer https://id.example.com/realms/celobus \
+  --app https://app.example.com
+celobus context use mine
+```
+
+## Build a plugin
+
+```sh
+celobus plugin new orders --lang rust   # or ts, csharp: the SDK comes from crates.io, npm or NuGet
+cd orders
+celobus plugin check
+celobus plugin publish                  # to your workspace
+```
+
+`celobus` with no arguments lists the commands; `celobus <command> --help` explains one. The SDKs are at
+[celobus/sdk](https://github.com/celobus/sdk).
+
+## Update and remove
+
+Update: run the install command again. Remove: `celobus claude uninstall`, then delete `celobus`, `celo` and `clb`
+from `~/.local/bin` and, if you want, your settings in `~/.config/celobus`.
+
+## License
+
+The Celobus Tools License in `LICENSE`. Copyright (c) Celobus, https://celobus.com.

@@ -1,0 +1,35 @@
+Celobus Tools License
+
+Copyright (c) Celobus (https://celobus.com). All rights reserved.
+
+This license covers the Celobus command-line tool, in binary form, and the Celobus plugin for Claude Code with its
+skills ("the Software"), with their documentation.
+
+1. Grant. Celobus grants you a non-exclusive, non-transferable, royalty-free license to install and use the
+   Software, for commercial and non-commercial purposes, only to work with Celobus: to manage your workspaces, and
+   to build, check, publish and install plugins for Celobus.
+
+2. Restrictions. You may not:
+   a. reverse engineer, decompile or disassemble the Software, except to the extent that applicable law expressly
+      permits it despite this restriction;
+   b. sell, resell, rent, lease, lend or sublicense the Software, or distribute it as part of a paid offering;
+   c. use the Software, or any part of it, to build or help build a product or service that competes with
+      Celobus;
+   d. remove or change any notice of ownership or of this license.
+
+3. Your plugins. Plugins you write with the Software, or with the help of its skills, are yours. This license grants Celobus no rights in them.
+
+4. No warranty. The Software is provided "as is", without warranty of any kind, express or implied, including
+   the warranties of merchantability, fitness for a particular purpose and non-infringement.
+
+5. Limitation of liability. To the maximum extent permitted by applicable law, Celobus shall not be liable for any
+   damages of any kind, whether direct, indirect, incidental, special, consequential, exemplary or punitive, or for
+   any loss of data, profits, revenue or business, arising out of or in connection with this license or the use of
+   or the inability to use the Software, under any theory of liability, even if Celobus was advised of the
+   possibility of such damages. You use the Software at your own risk.
+
+6. Termination. This license ends automatically if you breach any of its terms. When it ends you must stop using
+   the Software and delete every copy of it. Sections 4 to 7 survive the end of this license.
+
+7. Governing law. This license is governed by the laws of the State of Delaware, United States, without regard to
+   its conflict of laws rules.
