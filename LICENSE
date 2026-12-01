@@ -3,7 +3,8 @@ Celobus Tools License
 Copyright (c) Celobus (https://celobus.com). All rights reserved.
 
 This license covers the Celobus command-line tool, in binary form, and the Celobus plugin for Claude Code with its
-skills ("the Software"), with their documentation.
+skills, also where the tool installs those skills into another coding agent such as Codex or Pi ("the Software"),
+with their documentation.
 
 1. Grant. Celobus grants you a non-exclusive, non-transferable, royalty-free license to install and use the
    Software, for commercial and non-commercial purposes, only to work with Celobus: to manage your workspaces, and

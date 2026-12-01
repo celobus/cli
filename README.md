@@ -1,8 +1,8 @@
 # Celobus CLI
 
 `celobus` (also `celo` and `clb`) is the command line of [Celobus](https://celobus.com): sign in, manage your
-workspaces, and build, check, publish and install Celobus plugins. It also sets up the Celobus plugin for Claude
-Code, which builds Celobus plugins for you.
+workspaces, and build, check, publish and install Celobus plugins. It also gives Claude Code, Codex and Pi the skill
+that builds Celobus plugins for you.
 
 ## Install
 
@@ -59,9 +59,11 @@ celobus login              # opens the browser to sign in; add --device on a mac
 celobus ws list            # your workspaces
 celobus ws use <slug>      # the workspace the commands work in
 celobus claude install     # the Celobus plugin for Claude Code (needs the claude command)
+celobus codex install      # or the same skill for Codex (needs the codex command)
+celobus pi install         # or for Pi (needs the pi command)
 ```
 
-Run `celobus claude install` again after you update the CLI: it brings the plugin to the same version.
+Run the same install command again after you update the CLI: it brings the skill to the same version.
 
 Celobus on your own servers: add it as a context, with the addresses your administrator gives you, before
 `celobus login`:
@@ -86,7 +88,8 @@ celobus plugin publish                  # to your workspace
 
 ## Update and remove
 
-Update: run the install command again. Remove: `celobus claude uninstall`, then delete `celobus`, `celo` and `clb`
+Update: run the install command again. Remove: `celobus claude uninstall` (and `celobus codex uninstall` or
+`celobus pi uninstall`, for each you installed), then delete `celobus`, `celo` and `clb`
 from `~/.local/bin` and, if you want, your settings in `~/.config/celobus`.
 
 ## License
