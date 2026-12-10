@@ -13,11 +13,14 @@ curl -fsSL https://github.com/celobus/cli/releases/latest/download/install.sh | 
 ```
 
 The script picks the build for your system, checks it against the release's `SHA256SUMS` and installs `celobus`,
-`celo` and `clb` into `~/.local/bin` without `sudo`. If that directory is not on your `PATH`, it prints the line to
-add. Options, as environment variables before `sh`:
+`celo` and `clb` into `~/.local/bin` without `sudo`. It sets up tab completion for your login shell (zsh, bash or
+fish) and, if `~/.local/bin` is not on your `PATH`, adds it in your shell's startup file. Options, as environment
+variables before `sh`:
 
 - `CELOBUS_VERSION=v0.1.0`: a given release instead of the latest;
-- `CELOBUS_INSTALL_DIR=/usr/local/bin`: another directory (run with `sudo sh` if it needs root).
+- `CELOBUS_INSTALL_DIR=/usr/local/bin`: another directory (run with `sudo sh` if it needs root);
+- `CELOBUS_NO_COMPLETION=1`: no tab completion;
+- `CELOBUS_NO_MODIFY_PATH=1`: leave your shell's startup files alone.
 
 The Linux builds are static: the same file runs on Ubuntu, Debian, Fedora, RHEL, Alpine and in containers.
 
@@ -63,7 +66,7 @@ celobus codex install      # or the same skill for Codex (needs the codex comman
 celobus pi install         # or for Pi (needs the pi command)
 ```
 
-Run the same install command again after you update the CLI: it brings the skill to the same version.
+`celobus update` keeps each of them at the CLI's version.
 
 Celobus on your own servers: add it as a context, with the addresses your administrator gives you, before
 `celobus login`:
@@ -88,9 +91,18 @@ celobus plugin publish                  # to your workspace
 
 ## Update and remove
 
-Update: run the install command again. Remove: `celobus claude uninstall` (and `celobus codex uninstall` or
+```sh
+celobus update             # the latest release; it also updates the plugin in each coding agent that has it
+celobus update --check     # only say whether a newer one is out
+```
+
+Once a day the CLI looks for a newer release in the background and says so after a command;
+`CELOBUS_NO_UPDATE_CHECK=1` turns that off.
+
+Remove: `celobus claude uninstall` (and `celobus codex uninstall` or
 `celobus pi uninstall`, for each you installed), then delete `celobus`, `celo` and `clb`
-from `~/.local/bin` and, if you want, your settings in `~/.config/celobus`.
+from `~/.local/bin`, the blocks marked `celobus completion` and `celobus path` from your shell's startup file and,
+if you want, `~/.local/share/celobus` and your settings in `~/.config/celobus`.
 
 ## License
 
