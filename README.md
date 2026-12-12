@@ -17,7 +17,7 @@ The script picks the build for your system, checks it against the release's `SHA
 fish) and, if `~/.local/bin` is not on your `PATH`, adds it in your shell's startup file. Options, as environment
 variables before `sh`:
 
-- `CELOBUS_VERSION=v0.1.0`: a given release instead of the latest;
+- `CELOBUS_VERSION=v0.8.0`: a given release instead of the latest;
 - `CELOBUS_INSTALL_DIR=/usr/local/bin`: another directory (run with `sudo sh` if it needs root);
 - `CELOBUS_NO_COMPLETION=1`: no tab completion;
 - `CELOBUS_NO_MODIFY_PATH=1`: leave your shell's startup files alone.
@@ -88,6 +88,15 @@ celobus plugin publish                  # to your workspace
 
 `celobus` with no arguments lists the commands; `celobus <command> --help` explains one. The SDKs are at
 [celobus/sdk](https://github.com/celobus/sdk).
+
+## What the CLI records
+
+On Celobus's own cloud, `celobus` keeps a record of how its commands are used: a command's name, the names of its
+flags, how it ended and how long it took. Never paths, values or code. It says so once, the first time it records.
+`CELOBUS_TELEMETRY=off` or `DO_NOT_TRACK=1` turns it off. Commands run against your own platform (a context you
+added) are not recorded, and neither is adding or choosing a context. The details are in the
+[docs](https://celobus.com/docs/reference/cli/session#the-record-of-use) and the
+[Privacy Policy](https://celobus.com/privacy).
 
 ## Update and remove
 
