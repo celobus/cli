@@ -84,6 +84,10 @@ celobus plugin new orders --lang rust   # or ts, csharp: the SDK comes from crat
 cd orders
 celobus plugin check
 celobus plugin publish                  # to your workspace
+
+# once the plugin has a screen: its screens as pictures, from sample answers you edit
+celobus plugin preview --init
+celobus plugin preview
 ```
 
 `celobus` with no arguments lists the commands; `celobus <command> --help` explains one. The SDKs are at
